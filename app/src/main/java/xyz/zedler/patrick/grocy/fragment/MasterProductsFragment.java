@@ -36,8 +36,8 @@ import java.util.List;
 
 import xyz.zedler.patrick.grocy.MainActivity;
 import xyz.zedler.patrick.grocy.R;
-import xyz.zedler.patrick.grocy.adapter.MasterProductsAdapter;
-import xyz.zedler.patrick.grocy.adapter.MasterProductsPlaceholderAdapter;
+import xyz.zedler.patrick.grocy.adapter.MasterProductAdapter;
+import xyz.zedler.patrick.grocy.adapter.MasterPlaceholderAdapter;
 import xyz.zedler.patrick.grocy.api.GrocyApi;
 import xyz.zedler.patrick.grocy.behavior.AppBarBehavior;
 import xyz.zedler.patrick.grocy.model.Location;
@@ -51,7 +51,7 @@ import xyz.zedler.patrick.grocy.util.SortUtil;
 import xyz.zedler.patrick.grocy.web.WebRequest;
 
 public class MasterProductsFragment extends Fragment
-        implements MasterProductsAdapter.MasterProductAdapterListener {
+        implements MasterProductAdapter.MasterProductAdapterListener {
 
     private final static String TAG = Constants.FRAGMENT.MASTER_PRODUCTS;
     private final static boolean DEBUG = true;
@@ -62,7 +62,7 @@ public class MasterProductsFragment extends Fragment
     private GrocyApi grocyApi;
     private AppBarBehavior appBarBehavior;
     private WebRequest request;
-    private MasterProductsAdapter masterProductsAdapter;
+    private MasterProductAdapter masterProductAdapter;
 
     private List<Product> products = new ArrayList<>();
     private List<Product> filteredProducts = new ArrayList<>();
@@ -158,7 +158,7 @@ public class MasterProductsFragment extends Fragment
                 )
         );
         recyclerView.setItemAnimator(new DefaultItemAnimator());
-        recyclerView.setAdapter(new MasterProductsPlaceholderAdapter());
+        recyclerView.setAdapter(new MasterPlaceholderAdapter());
 
         load();
 
@@ -382,11 +382,11 @@ public class MasterProductsFragment extends Fragment
         if(DEBUG) Log.i(TAG, "sortItems: sort by name, ascending = " + ascending);
         sortAscending = ascending;
         SortUtil.sortProductsByName(displayedProducts, ascending);
-        refreshAdapter(new MasterProductsAdapter(activity, displayedProducts, this));
+        refreshAdapter(new MasterProductAdapter(activity, displayedProducts, this));
     }
 
-    private void refreshAdapter(MasterProductsAdapter adapter) {
-        masterProductsAdapter = adapter;
+    private void refreshAdapter(MasterProductAdapter adapter) {
+        masterProductAdapter = adapter;
         recyclerView.animate().alpha(0).setDuration(150).withEndAction(() -> {
             recyclerView.setAdapter(adapter);
             recyclerView.animate().alpha(1).setDuration(150).start();
