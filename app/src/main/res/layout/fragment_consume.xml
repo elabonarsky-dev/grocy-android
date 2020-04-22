@@ -95,7 +95,6 @@
                         app:endIconTint="@color/icon"
                         app:endIconContentDescription="Scan barcode"
                         android:hint="Product"
-                        app:boxStrokeErrorColor="@color/retro_red"
                         app:helperTextEnabled="true"
                         app:helperText=" ">
 
@@ -156,8 +155,6 @@
                             android:id="@+id/text_input_consume_amount"
                             style="@style/Widget.Grocy.TextInputLayout.FilledBox"
                             android:hint="Amount"
-                            app:errorIconTint="@color/retro_red"
-                            app:boxStrokeErrorColor="@color/retro_red"
                             app:helperTextEnabled="true"
                             app:helperText=" ">
 
