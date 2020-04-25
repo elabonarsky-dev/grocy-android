@@ -253,7 +253,7 @@ public class MasterLocationsFragment extends Fragment
                 sortLocations();
             }
         }
-        if(DEBUG) Log.i(TAG, "filterProducts: filteredLocations = " + filteredLocations);
+        if(DEBUG) Log.i(TAG, "filterLocations: filteredLocations = " + filteredLocations);
     }
 
     private void searchLocations(String search) {
@@ -277,7 +277,7 @@ public class MasterLocationsFragment extends Fragment
                 displayedLocations = searchedLocations;
                 sortLocations();
             }
-            if(DEBUG) Log.i(TAG, "searchProducts: searchedLocations = " + searchedLocations);
+            if(DEBUG) Log.i(TAG, "searchLocations: searchedLocations = " + searchedLocations);
         }
     }
 
@@ -293,14 +293,6 @@ public class MasterLocationsFragment extends Fragment
             recyclerView.setAdapter(adapter);
             recyclerView.animate().alpha(1).setDuration(150).start();
         }).start();
-    }
-
-    private Location getLocation(int locationId) {
-        for(Location location : displayedLocations) {
-            if(location.getId() == locationId) {
-                return location;
-            }
-        } return null;
     }
 
     /**
@@ -411,7 +403,10 @@ public class MasterLocationsFragment extends Fragment
                     activity.showSnackbar(
                             Snackbar.make(
                                     activity.findViewById(R.id.linear_container_main),
-                                    activity.getString(R.string.msg_master_delete_location),
+                                    activity.getString(
+                                            R.string.msg_master_delete_usage,
+                                            activity.getString(R.string.type_location)
+                                    ),
                                     Snackbar.LENGTH_LONG
                             )
                     );

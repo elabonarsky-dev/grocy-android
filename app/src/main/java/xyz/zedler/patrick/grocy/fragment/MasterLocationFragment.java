@@ -351,7 +351,10 @@ public class MasterLocationFragment extends Fragment {
                     activity.showSnackbar(
                             Snackbar.make(
                                     activity.findViewById(R.id.linear_container_main),
-                                    activity.getString(R.string.msg_master_delete_location),
+                                    activity.getString(
+                                            R.string.msg_master_delete_usage,
+                                            activity.getString(R.string.type_location)
+                                    ),
                                     Snackbar.LENGTH_LONG
                             )
                     );
