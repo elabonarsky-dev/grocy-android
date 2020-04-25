@@ -98,7 +98,7 @@
                         app:helperTextEnabled="true"
                         app:helperText=" ">
 
-                        <com.google.android.material.textview.MaterialAutoCompleteTextView
+                        <com.google.android.material.textfield.MaterialAutoCompleteTextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:textColor="@color/on_background"
@@ -176,7 +176,8 @@
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="2dp"
                         app:icon="@drawable/ic_round_expand_less"
-                        app:tint="@color/icon"/>
+                        app:tint="@color/icon"
+                        app:dense="true"/>
 
                     <xyz.zedler.patrick.grocy.view.ActionButton
                         android:id="@+id/button_consume_amount_less"
@@ -185,7 +186,8 @@
                         android:layout_marginBottom="2dp"
                         android:layout_marginEnd="8dp"
                         app:icon="@drawable/ic_round_expand_more"
-                        app:tint="@color/icon"/>
+                        app:tint="@color/icon"
+                        app:dense="true"/>
 
                 </LinearLayout>
 
@@ -196,7 +198,7 @@
                     <ImageView
                         android:id="@+id/image_consume_location"
                         style="@style/Theme.Grocy.ListItem.Icon"
-                        android:src="@drawable/ic_round_location_on"
+                        android:src="@drawable/ic_round_location_anim"
                         tools:ignore="ContentDescription" />
 
                     <LinearLayout style="@style/Theme.Grocy.ListItem.TextBox">
