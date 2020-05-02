@@ -11,21 +11,22 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.util.ArrayList;
+
 import xyz.zedler.patrick.grocy.R;
 import xyz.zedler.patrick.grocy.model.Location;
-import xyz.zedler.patrick.grocy.model.Locations;
 
 public class LocationAdapter extends RecyclerView.Adapter<LocationAdapter.ViewHolder> {
 
     private final static String TAG = LocationAdapter.class.getSimpleName();
     private final static boolean DEBUG = false;
 
-    private Locations locations;
+    private ArrayList<Location> locations;
     private int selectedId;
     private LocationAdapterListener listener;
 
     public LocationAdapter(
-            Locations locations,
+            ArrayList<Location> locations,
             int selectedId,
             LocationAdapterListener listener
     ) {

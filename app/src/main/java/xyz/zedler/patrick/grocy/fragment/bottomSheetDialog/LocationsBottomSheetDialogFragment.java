@@ -16,11 +16,14 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 
+import java.util.ArrayList;
+
 import xyz.zedler.patrick.grocy.MainActivity;
 import xyz.zedler.patrick.grocy.R;
 import xyz.zedler.patrick.grocy.adapter.LocationAdapter;
 import xyz.zedler.patrick.grocy.fragment.MasterProductEditSimpleFragment;
-import xyz.zedler.patrick.grocy.model.Locations;
+import xyz.zedler.patrick.grocy.fragment.PurchaseFragment;
+import xyz.zedler.patrick.grocy.model.Location;
 import xyz.zedler.patrick.grocy.util.Constants;
 
 public class LocationsBottomSheetDialogFragment
@@ -30,7 +33,7 @@ public class LocationsBottomSheetDialogFragment
     private final static String TAG = "LocationsBottomSheet";
 
     private MainActivity activity;
-    private Locations locations;
+    private ArrayList<Location> locations;
 
     @NonNull
     @Override
@@ -52,7 +55,7 @@ public class LocationsBottomSheetDialogFragment
         Bundle bundle = getArguments();
         assert activity != null && bundle != null;
 
-        locations = bundle.getParcelable(Constants.ARGUMENT.LOCATIONS);
+        locations = bundle.getParcelableArrayList(Constants.ARGUMENT.LOCATIONS);
         int selected = bundle.getInt(Constants.ARGUMENT.SELECTED_ID, -1);
 
         TextView textViewTitle = view.findViewById(R.id.text_master_edit_selection_title);
@@ -81,6 +84,10 @@ public class LocationsBottomSheetDialogFragment
         Fragment currentFragment = activity.getCurrentFragment();
         if(currentFragment.getClass() == MasterProductEditSimpleFragment.class) {
             ((MasterProductEditSimpleFragment) currentFragment).selectLocation(
+                    locations.get(position).getId()
+            );
+        } else if(currentFragment.getClass() == PurchaseFragment.class) {
+            ((PurchaseFragment) currentFragment).selectLocation(
                     locations.get(position).getId()
             );
         }
