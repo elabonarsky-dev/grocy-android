@@ -5,7 +5,7 @@
     android:id="@+id/linear_error"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:layout_marginBottom="?android:actionBarSize"
+    android:layout_marginBottom="?actionBarSize"
     android:orientation="vertical"
     android:gravity="center"
     android:padding="16dp"
@@ -44,6 +44,5 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:text="@string/action_retry"/>
-
 
 </LinearLayout>
