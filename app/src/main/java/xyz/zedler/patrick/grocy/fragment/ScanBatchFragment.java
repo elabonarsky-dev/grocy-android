@@ -1,6 +1,7 @@
 package xyz.zedler.patrick.grocy.fragment;
 
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.graphics.drawable.Animatable;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -27,16 +28,15 @@ import xyz.zedler.patrick.grocy.view.BarcodeRipple;
 public class ScanBatchFragment extends BaseFragment
         implements ScanBatchCaptureManager.BarcodeListener {
 
-    private final static String TAG = Constants.UI.BATCH_SCAN;
+    private final static String TAG = ScanBatchFragment.class.getSimpleName();
 
     private MainActivity activity;
-    private SharedPreferences sharedPrefs;
     private FragmentScanBatchBinding binding;
     private ScanBatchCaptureManager capture;
     private BarcodeRipple barcodeRipple;
     private DecoratedBarcodeView barcodeScannerView;
 
-    private boolean isTorchOn = false;
+    private boolean isTorchOn;
 
     @Override
     public View onCreateView(
@@ -62,27 +62,28 @@ public class ScanBatchFragment extends BaseFragment
         assert activity != null;
 
         // GET PREFERENCES
-        sharedPrefs = PreferenceManager.getDefaultSharedPreferences(activity);
-        boolean debug = sharedPrefs.getBoolean(Constants.PREF.DEBUG, false);
+        SharedPreferences sharedPrefs = PreferenceManager.getDefaultSharedPreferences(activity);
+
+        binding.frameBack.setOnClickListener(v -> onBackPressed());
 
         barcodeRipple = view.findViewById(R.id.ripple_scan);
 
         barcodeScannerView = binding.barcodeScanBatch;
         barcodeScannerView.setTorchOff();
-        //barcodeScannerView.setTorchListener(this);
+        isTorchOn = false;
         CameraSettings cameraSettings = new CameraSettings();
         cameraSettings.setRequestedCameraId(
                 sharedPrefs.getBoolean(Constants.PREF.USE_FRONT_CAM, false) ? 1 : 0
         );
         barcodeScannerView.getBarcodeView().setCameraSettings(cameraSettings);
 
-        capture = new ScanBatchCaptureManager(activity, barcodeScannerView, this);
-        capture.decode();
-
         // UPDATE UI
         updateUI((getArguments() == null
                 || getArguments().getBoolean(Constants.ARGUMENT.ANIMATED, true))
                 && savedInstanceState == null);
+
+        capture = new ScanBatchCaptureManager(activity, barcodeScannerView, this);
+        capture.decode();
     }
 
     private void updateUI(boolean animated) {
@@ -102,7 +103,8 @@ public class ScanBatchFragment extends BaseFragment
         menuItemConfig = activity.getBottomMenu().findItem(R.id.action_open_config);
         if(menuItemTorch == null || menuItemConfig == null) return;
 
-        menuItemTorch.setOnMenuItemClickListener(item -> {
+        if(!hasFlash()) menuItemTorch.setVisible(false);
+        if(hasFlash()) menuItemTorch.setOnMenuItemClickListener(item -> {
             switchTorch();
             return true;
         });
@@ -110,6 +112,7 @@ public class ScanBatchFragment extends BaseFragment
 
     private void switchTorch() {
         MenuItem menuItem = activity.getBottomMenu().findItem(R.id.action_toggle_flash);
+        if(menuItem == null) return;
         if(isTorchOn) {
             barcodeScannerView.setTorchOff();
             menuItem.setIcon(R.drawable.ic_round_flash_off_to_on);
@@ -121,6 +124,12 @@ public class ScanBatchFragment extends BaseFragment
             if(menuItem.getIcon() instanceof Animatable) ((Animatable) menuItem.getIcon()).start();
             isTorchOn = true;
         }
+    }
+
+    private boolean hasFlash() {
+        return activity.getApplicationContext().getPackageManager().hasSystemFeature(
+                PackageManager.FEATURE_CAMERA_FLASH
+        );
     }
 
     @Override
@@ -143,6 +152,8 @@ public class ScanBatchFragment extends BaseFragment
 
     @Override
     public void onDestroy() {
+        barcodeScannerView.setTorchOff();
+        capture.onDestroy();
         super.onDestroy();
     }
 
