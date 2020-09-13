@@ -30,8 +30,11 @@ import androidx.annotation.Nullable;
 import xyz.zedler.patrick.grocy.activity.MainActivity;
 import xyz.zedler.patrick.grocy.databinding.FragmentSettingsBinding;
 import xyz.zedler.patrick.grocy.util.ClickUtil;
+import xyz.zedler.patrick.grocy.view.InputChip;
 
 public class SettingsFragment extends BaseFragment {
+
+    public final static int CATEGORY_SERVER = 0;
 
     private final static String TAG = SettingsFragment.class.getSimpleName();
 
@@ -46,6 +49,7 @@ public class SettingsFragment extends BaseFragment {
             Bundle savedInstanceState
     ) {
         binding = FragmentSettingsBinding.inflate(inflater, container, false);
+        binding.linearAbout.addView(new InputChip(requireContext(), "Hello", false));
         return binding.getRoot();
     }
 
