@@ -21,8 +21,6 @@ package xyz.zedler.patrick.grocy.model;
 
 import android.os.Bundle;
 
-import androidx.annotation.Nullable;
-
 public abstract class Event {
 
     public final static int SNACKBAR_MESSAGE = 0;
@@ -31,7 +29,6 @@ public abstract class Event {
 
     abstract public int getType();
 
-    @Nullable
     public Bundle getBundle() {
         return null;
     }
