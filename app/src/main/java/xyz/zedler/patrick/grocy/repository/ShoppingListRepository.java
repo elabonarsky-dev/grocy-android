@@ -46,7 +46,9 @@ public class ShoppingListRepository {
                 ArrayList<ShoppingListItem> shoppingListItems,
                 ArrayList<ShoppingList> shoppingLists,
                 ArrayList<ProductGroup> productGroups,
-                ArrayList<QuantityUnit> quantityUnits
+                ArrayList<QuantityUnit> quantityUnits,
+                ArrayList<Product> products,
+                ArrayList<MissingItem> missingItems
         );
     }
 
@@ -73,6 +75,8 @@ public class ShoppingListRepository {
         private ArrayList<ShoppingList> shoppingLists;
         private ArrayList<ProductGroup> productGroups;
         private ArrayList<QuantityUnit> quantityUnits;
+        private ArrayList<Product> products;
+        private ArrayList<MissingItem> missingItems;
 
         loadAsyncTask(AppDatabase appDatabase, ShoppingListDataListener listener) {
             this.appDatabase = appDatabase;
@@ -85,12 +89,14 @@ public class ShoppingListRepository {
             shoppingLists = new ArrayList<>(appDatabase.shoppingListDao().getAll());
             productGroups = new ArrayList<>(appDatabase.productGroupDao().getAll());
             quantityUnits = new ArrayList<>(appDatabase.quantityUnitDao().getAll());
+            products = new ArrayList<>(appDatabase.productDao().getAll());
+            missingItems = new ArrayList<>(appDatabase.missingItemDao().getAll());
             return null;
         }
 
         @Override
         protected void onPostExecute(Void aVoid) {
-            if(listener != null) listener.actionFinished(shoppingListItems, shoppingLists, productGroups, quantityUnits);
+            if(listener != null) listener.actionFinished(shoppingListItems, shoppingLists, productGroups, quantityUnits, products, missingItems);
         }
     }
 
@@ -192,6 +198,10 @@ public class ShoppingListRepository {
             appDatabase.productGroupDao().insertAll(productGroups);
             appDatabase.quantityUnitDao().deleteAll();
             appDatabase.quantityUnitDao().insertAll(quantityUnits);
+            appDatabase.productDao().deleteAll();
+            appDatabase.productDao().insertAll(products);
+            appDatabase.missingItemDao().deleteAll();
+            appDatabase.missingItemDao().insertAll(missingItems);
             return null;
         }
 
