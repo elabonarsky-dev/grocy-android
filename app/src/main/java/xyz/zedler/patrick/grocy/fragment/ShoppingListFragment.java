@@ -21,20 +21,14 @@ package xyz.zedler.patrick.grocy.fragment;
 
 import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.text.Editable;
 import android.text.Spanned;
-import android.text.TextWatcher;
-import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.inputmethod.EditorInfo;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.core.content.ContextCompat;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.preference.PreferenceManager;
@@ -55,7 +49,6 @@ import xyz.zedler.patrick.grocy.fragment.bottomSheetDialog.ShoppingListClearBott
 import xyz.zedler.patrick.grocy.fragment.bottomSheetDialog.ShoppingListItemBottomSheet;
 import xyz.zedler.patrick.grocy.fragment.bottomSheetDialog.ShoppingListsBottomSheet;
 import xyz.zedler.patrick.grocy.fragment.bottomSheetDialog.TextEditBottomSheet;
-import xyz.zedler.patrick.grocy.helper.DownloadHelper;
 import xyz.zedler.patrick.grocy.helper.InfoFullscreenHelper;
 import xyz.zedler.patrick.grocy.helper.ShoppingListHelper;
 import xyz.zedler.patrick.grocy.model.Event;
@@ -79,7 +72,6 @@ public class ShoppingListFragment extends BaseFragment implements
 
     private MainActivity activity;
     private SharedPreferences sharedPrefs;
-    private DownloadHelper dlHelper;
     private ShoppingListViewModel viewModel;
     private AppBarBehaviorNew appBarBehavior;
     private ClickUtil clickUtil;
@@ -111,45 +103,22 @@ public class ShoppingListFragment extends BaseFragment implements
             binding.recycler.setAdapter(null);
             binding = null;
         }
-        dlHelper.destroy();
     }
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         activity = (MainActivity) requireActivity();
-
         viewModel = new ViewModelProvider(this).get(ShoppingListViewModel.class);
         viewModel.setOfflineLive(!activity.isOnline());
         if(savedInstanceState == null) viewModel.resetSearch();
+        binding.setViewModel(viewModel);
+        binding.setActivity(activity);
+        binding.setFragment(this);
+        binding.setLifecycleOwner(getViewLifecycleOwner());
 
         infoFullscreenHelper = new InfoFullscreenHelper(binding.frame);
         clickUtil = new ClickUtil();
         sharedPrefs = PreferenceManager.getDefaultSharedPreferences(activity);
-        dlHelper = new DownloadHelper(activity, TAG);
-
-        // INITIALIZE VIEWS
-
-        binding.tableTitleAppBar.setOnClickListener(
-                v -> activity.showBottomSheet(new ShoppingListsBottomSheet())
-        );
-        binding.buttonShoppingListLists.setEnabled(false);
-
-        binding.frameShoppingListBack.setOnClickListener(v -> activity.onBackPressed());
-        binding.frameShoppingListSearchClose.setOnClickListener(v -> dismissSearch());
-        binding.editTextShoppingListSearch.addTextChangedListener(new TextWatcher() {
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-            public void onTextChanged(CharSequence s, int start, int before, int count) {}
-            public void afterTextChanged(Editable s) {
-                viewModel.updateSearchInput(s.toString());
-            }
-        });
-        binding.editTextShoppingListSearch.setOnEditorActionListener(
-                (TextView v, int actionId, KeyEvent event) -> {
-                    if (actionId == EditorInfo.IME_ACTION_SEARCH) {
-                        activity.hideKeyboard();
-                        return true;
-                    } return false;
-                });
 
         // APP BAR BEHAVIOR
 
@@ -159,16 +128,6 @@ public class ShoppingListFragment extends BaseFragment implements
                 binding.appBarSearch,
                 savedInstanceState
         );
-
-        // SWIPE REFRESH
-
-        binding.swipeShoppingList.setProgressBackgroundColorSchemeColor(
-                ContextCompat.getColor(activity, R.color.surface)
-        );
-        binding.swipeShoppingList.setColorSchemeColors(
-                ContextCompat.getColor(activity, R.color.secondary)
-        );
-        binding.swipeShoppingList.setOnRefreshListener(() -> viewModel.downloadData());
 
         if(savedInstanceState == null) binding.recycler.scrollTo(0, 0);
 
@@ -185,7 +144,6 @@ public class ShoppingListFragment extends BaseFragment implements
         }
 
         viewModel.getIsLoadingLive().observe(getViewLifecycleOwner(), state -> {
-            binding.swipeShoppingList.setRefreshing(state);
             if(!state) viewModel.setCurrentQueueLoading(null);
         });
 
@@ -194,12 +152,9 @@ public class ShoppingListFragment extends BaseFragment implements
                 infoFullscreen -> infoFullscreenHelper.setInfo(infoFullscreen)
         );
 
-        viewModel.getOfflineLive().observe(getViewLifecycleOwner(), this::appBarOfflineInfo);
-
-        viewModel.getSelectedShoppingListIdLive().observe(getViewLifecycleOwner(), id -> {
-            setUpBottomMenu(); // to hide delete action if necessary
-            changeAppBarTitle(id);
-        });
+        viewModel.getSelectedShoppingListIdLive().observe(
+                getViewLifecycleOwner(), this::changeAppBarTitle
+        );
 
         viewModel.getFilteredGroupedListItemsLive().observe(getViewLifecycleOwner(), items -> {
             if(items == null) return;
@@ -344,6 +299,10 @@ public class ShoppingListFragment extends BaseFragment implements
         activity.showBottomSheet(new TextEditBottomSheet(), bundle);
     }
 
+    public void showShoppingListsBottomSheet() {
+        activity.showBottomSheet(new ShoppingListsBottomSheet());
+    }
+
     public void setUpBottomMenu() {
         if(activity == null) return; // Fixes crash on theme change
         MenuItem search = activity.getBottomMenu().findItem(R.id.action_search);
@@ -358,7 +317,8 @@ public class ShoppingListFragment extends BaseFragment implements
         MenuItem shoppingMode = activity.getBottomMenu().findItem(R.id.action_shopping_mode);
         if(shoppingMode != null) {
             shoppingMode.setOnMenuItemClickListener(item -> {
-                // TODO: Navigate to ShoppingModeFragment
+                navigate(ShoppingListFragmentDirections
+                        .actionShoppingListFragmentToShoppingModeFragment());
                 return true;
             });
         }
@@ -377,6 +337,10 @@ public class ShoppingListFragment extends BaseFragment implements
             purchaseItems.setOnMenuItemClickListener(item -> {
                 ArrayList<ShoppingListItem> shoppingListItemsSelected
                         = viewModel.getFilteredShoppingListItems();
+                if(shoppingListItemsSelected == null) {
+                    showMessage(activity.getString(R.string.error_undefined));
+                    return true;
+                }
                 if(shoppingListItemsSelected.isEmpty()) {
                     showMessage(activity.getString(R.string.error_empty_shopping_list));
                     return true;
@@ -440,8 +404,10 @@ public class ShoppingListFragment extends BaseFragment implements
     public void onItemRowClicked(int position) {
         if(clickUtil.isDisabled()) return;
         int movedPosition = position - 1;
-        GroupedListItem groupedListItem = viewModel.getFilteredGroupedListItemsLive()
-                .getValue().get(movedPosition);
+        ArrayList<GroupedListItem> groupedListItems = viewModel.getFilteredGroupedListItemsLive()
+                .getValue();
+        if(groupedListItems == null) return;
+        GroupedListItem groupedListItem = groupedListItems.get(movedPosition);
         if(groupedListItem.getType() == GroupedListItem.TYPE_ENTRY) {
             showItemBottomSheet(groupedListItem, movedPosition);
         } else if(!viewModel.isOffline()) {  // Click on bottom notes
@@ -452,8 +418,8 @@ public class ShoppingListFragment extends BaseFragment implements
     @Override
     public void updateConnectivity(boolean isOnline) {
         if(!isOnline == viewModel.isOffline()) return;
-        if(isOnline && viewModel.isOffline()) viewModel.downloadData();
         viewModel.setOfflineLive(!isOnline);
+        if(isOnline) viewModel.downloadData();
         activity.updateBottomAppBar(
                 isOnline ? Constants.FAB.POSITION.CENTER : Constants.FAB.POSITION.GONE,
                 isOnline ? R.menu.menu_shopping_list : R.menu.menu_shopping_list_offline,
@@ -516,12 +482,6 @@ public class ShoppingListFragment extends BaseFragment implements
         activity.hideKeyboard();
         binding.editTextShoppingListSearch.setText("");
         setIsSearchVisible(false);
-    }
-
-    private void appBarOfflineInfo(boolean visible) {
-        boolean currentState = binding.linearOfflineError.getVisibility() == View.VISIBLE;
-        if(visible == currentState) return;
-        binding.linearOfflineError.setVisibility(visible ? View.VISIBLE : View.GONE);
     }
 
     private void showMessage(String msg) {

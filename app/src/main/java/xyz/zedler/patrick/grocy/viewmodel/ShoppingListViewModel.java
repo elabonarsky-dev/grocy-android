@@ -256,7 +256,7 @@ public class ShoppingListViewModel extends AndroidViewModel {
         }
 
         // get last offline db-changed-time values
-        String lastTimeShoppingListItems = getLastTime(Constants.PREF.DB_LAST_TIME_SHOPPING_LIST_ITEMS);
+        //String lastTimeShoppingListItems = getLastTime(Constants.PREF.DB_LAST_TIME_SHOPPING_LIST_ITEMS);
         String lastTimeShoppingLists = getLastTime(Constants.PREF.DB_LAST_TIME_SHOPPING_LISTS);
         String lastTimeProductGroups = getLastTime(Constants.PREF.DB_LAST_TIME_PRODUCT_GROUPS);
         String lastTimeQuantityUnits = getLastTime(Constants.PREF.DB_LAST_TIME_QUANTITY_UNITS);
@@ -265,13 +265,11 @@ public class ShoppingListViewModel extends AndroidViewModel {
 
         SharedPreferences.Editor editPrefs = sharedPrefs.edit();
         DownloadHelper.Queue queue = dlHelper.newQueue(this::onQueueEmpty, this::onDownloadError);
-        if(lastTimeShoppingListItems == null || !lastTimeShoppingListItems.equals(dbChangedTime)) {
-            queue.append(dlHelper.getShoppingListItems(shoppingListItems -> {
-                this.shoppingListItems = shoppingListItems;
-                editPrefs.putString(Constants.PREF.DB_LAST_TIME_SHOPPING_LIST_ITEMS, dbChangedTime);
-                editPrefs.apply();
-            }));
-        } else if(debug) Log.i(TAG, "downloadData: skipped ShoppingListItems download");
+        queue.append(dlHelper.getShoppingListItems(shoppingListItems -> { // always download for proper sync
+            this.shoppingListItems = shoppingListItems;
+            editPrefs.putString(Constants.PREF.DB_LAST_TIME_SHOPPING_LIST_ITEMS, dbChangedTime);
+            editPrefs.apply();
+        }));
         if(lastTimeShoppingLists == null || !lastTimeShoppingLists.equals(dbChangedTime)) {
             queue.append(dlHelper.getShoppingLists(shoppingLists -> {
                 this.shoppingLists = shoppingLists;
@@ -308,7 +306,10 @@ public class ShoppingListViewModel extends AndroidViewModel {
             }));
         } else if(debug) Log.i(TAG, "downloadData: skipped Volatile download");
 
-        if(queue.isEmpty()) return;
+        if(queue.isEmpty()) {
+            onQueueEmpty();
+            return;
+        }
 
         currentQueueLoading = queue;
         queue.start();
@@ -319,7 +320,6 @@ public class ShoppingListViewModel extends AndroidViewModel {
     }
 
     private void onQueueEmpty() {
-        if(isOffline()) setOfflineLive(false);
         repository.updateDatabase(
                 this.shoppingListItems,
                 this.shoppingLists,
@@ -350,7 +350,7 @@ public class ShoppingListViewModel extends AndroidViewModel {
                         repository.insertShoppingListItems(
                                 () -> {
                                     showMessage(getString(R.string.msg_synced));
-                                    loadFromDatabase(false);
+                                    loadFromDatabase(true);
                                 },
                                 itemsToUpdate.toArray(new ShoppingListItem[0])
                         );
@@ -417,6 +417,7 @@ public class ShoppingListViewModel extends AndroidViewModel {
     }
 
     public int getSelectedShoppingListId() {
+        if(selectedShoppingListIdLive.getValue() == null) return -1;
         return selectedShoppingListIdLive.getValue();
     }
 
@@ -429,8 +430,8 @@ public class ShoppingListViewModel extends AndroidViewModel {
 
     public void toggleDoneStatus(int movedPosition) { // movedPosition follows the numbering of groupedListItems (without the filter row)
         ArrayList<GroupedListItem> currentList = filteredGroupedListItemsLive.getValue();
-        if(movedPosition > currentList.size()-1) {
-            showErrorMessage(); // TODO: Test error messages
+        if(currentList == null || movedPosition > currentList.size()-1) {
+            showErrorMessage();
             return;
         }
         ShoppingListItem shoppingListItem = ((ShoppingListItem) currentList.get(movedPosition))
@@ -486,12 +487,10 @@ public class ShoppingListViewModel extends AndroidViewModel {
         dlHelper.post(
                 grocyApi.addMissingProducts(),
                 jsonObject,
-                response -> {
-                    showMessage(getString(
-                            R.string.msg_added_missing_products,
-                            shoppingList.getName()
-                    ));
-                },
+                response -> showMessage(getString(
+                        R.string.msg_added_missing_products,
+                        shoppingList.getName()
+                )),
                 error -> {
                     showMessage(getString(R.string.error_undefined));
                     if(debug) Log.e(
@@ -532,7 +531,7 @@ public class ShoppingListViewModel extends AndroidViewModel {
     public void deleteItem(int movedPosition) {
         ArrayList<GroupedListItem> currentList = filteredGroupedListItemsLive.getValue();
         if(currentList == null || movedPosition > currentList.size()-1) {
-            showErrorMessage(); // TODO: Test error messages
+            showErrorMessage();
             return;
         }
         ShoppingListItem shoppingListItem = (ShoppingListItem) currentList.get(movedPosition);
@@ -543,18 +542,6 @@ public class ShoppingListViewModel extends AndroidViewModel {
                     showMessage(getString(R.string.error_undefined));
                     if(debug) Log.e(TAG, "deleteItem: " + error);
                 }
-        );
-    }
-
-    public void safeDeleteCurrentShoppingList() {
-        ShoppingList shoppingList = getSelectedShoppingList();
-        if(shoppingList == null) {
-            showMessage(getString(R.string.error_undefined));
-            return;
-        }
-        clearAllItems(
-                shoppingList,
-                () -> deleteShoppingList(shoppingList)
         );
     }
 
