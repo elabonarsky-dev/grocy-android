@@ -19,7 +19,6 @@ package xyz.zedler.patrick.grocy.fragment;
     Copyright 2020-2021 by Patrick Zedler & Dominic Zedler
 */
 
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -27,21 +26,30 @@ import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.preference.PreferenceManager;
+import androidx.lifecycle.ViewModelProvider;
 
+import com.google.android.material.snackbar.Snackbar;
+
+import xyz.zedler.patrick.grocy.R;
 import xyz.zedler.patrick.grocy.activity.MainActivity;
 import xyz.zedler.patrick.grocy.databinding.FragmentMasterProductBinding;
+import xyz.zedler.patrick.grocy.helper.InfoFullscreenHelper;
+import xyz.zedler.patrick.grocy.model.BottomSheetEvent;
+import xyz.zedler.patrick.grocy.model.Event;
+import xyz.zedler.patrick.grocy.model.InfoFullscreen;
+import xyz.zedler.patrick.grocy.model.Product;
+import xyz.zedler.patrick.grocy.model.SnackbarMessage;
 import xyz.zedler.patrick.grocy.util.Constants;
+import xyz.zedler.patrick.grocy.viewmodel.MasterProductViewModel;
 
 public class MasterProductFragment extends BaseFragment {
 
     private final static String TAG = MasterProductFragment.class.getSimpleName();
 
     private MainActivity activity;
-    private SharedPreferences sharedPrefs;
     private FragmentMasterProductBinding binding;
-
-    private boolean debug;
+    private MasterProductViewModel viewModel;
+    private InfoFullscreenHelper infoFullscreenHelper;
 
     @Override
     public View onCreateView(
@@ -63,13 +71,97 @@ public class MasterProductFragment extends BaseFragment {
 
     @Override
     public void onViewCreated(@Nullable View view, @Nullable Bundle savedInstanceState) {
-        super.onActivityCreated(savedInstanceState);
-
         activity = (MainActivity) requireActivity();
+        MasterProductFragmentArgs args = MasterProductFragmentArgs
+                .fromBundle(requireArguments());
+        viewModel = new ViewModelProvider(this, new MasterProductViewModel
+                .MasterProductViewModelFactory(activity.getApplication(), args)
+        ).get(MasterProductViewModel.class);
+        binding.setActivity(activity);
+        binding.setFormData(viewModel.getFormData());
+        binding.setViewModel(viewModel);
+        binding.setFragment(this);
+        binding.setLifecycleOwner(getViewLifecycleOwner());
 
-        sharedPrefs = PreferenceManager.getDefaultSharedPreferences(activity);
-        debug = sharedPrefs.getBoolean(Constants.PREF.DEBUG, false);
+        binding.categoryOptional.setOnClickListener(v -> navigate(MasterProductFragmentDirections
+                .actionMasterProductFragmentToMasterProductCatOptionalFragment(
+                        args.getAction(),
+                        viewModel.getFormData().getCategoriesInvalid()
+                ).setProduct(viewModel.getFilledProduct())));
 
+        Product product = (Product) getFromThisDestinationNow(Constants.ARGUMENT.PRODUCT);
+        if(product != null) {
+            viewModel.setCurrentProduct(product);
+            removeForThisDestination(Constants.ARGUMENT.PRODUCT);
+        }
+
+        viewModel.getEventHandler().observeEvent(getViewLifecycleOwner(), event -> {
+            if(event.getType() == Event.SNACKBAR_MESSAGE) {
+                SnackbarMessage message = (SnackbarMessage) event;
+                Snackbar snack = message.getSnackbar(activity, activity.binding.frameMainContainer);
+                activity.showSnackbar(snack);
+            } else if(event.getType() == Event.NAVIGATE_UP) {
+                activity.navigateUp();
+            } else if(event.getType() == Event.SET_SHOPPING_LIST_ID) {
+                int id = event.getBundle().getInt(Constants.ARGUMENT.SELECTED_ID);
+                setForDestination(R.id.shoppingListFragment, Constants.ARGUMENT.SELECTED_ID, id);
+            } else if(event.getType() == Event.BOTTOM_SHEET) {
+                BottomSheetEvent bottomSheetEvent = (BottomSheetEvent) event;
+                activity.showBottomSheet(bottomSheetEvent.getBottomSheet(), event.getBundle());
+            }
+        });
+
+        infoFullscreenHelper = new InfoFullscreenHelper(binding.container);
+        viewModel.getInfoFullscreenLive().observe(
+                getViewLifecycleOwner(),
+                infoFullscreen -> infoFullscreenHelper.setInfo(infoFullscreen)
+        );
+
+        viewModel.getIsLoadingLive().observe(getViewLifecycleOwner(), isLoading -> {
+            if(!isLoading) viewModel.setCurrentQueueLoading(null);
+        });
+
+        viewModel.getOfflineLive().observe(getViewLifecycleOwner(), offline -> {
+            InfoFullscreen infoFullscreen = offline ? new InfoFullscreen(
+                    InfoFullscreen.ERROR_OFFLINE,
+                    () -> updateConnectivity(true)
+            ) : null;
+            viewModel.getInfoFullscreenLive().setValue(infoFullscreen);
+        });
+
+        String barcode = (String) getFromThisDestinationNow(Constants.ARGUMENT.BARCODE);
+        if(barcode != null) {
+            removeForThisDestination(Constants.ARGUMENT.BARCODE);
+            viewModel.onBarcodeRecognized(barcode);
+        }
+
+        if(savedInstanceState == null) viewModel.loadFromDatabase(true);
+
+        updateUI(savedInstanceState == null);
+    }
+
+    private void updateUI(boolean animated) {
+        activity.showHideDemoIndicator(this, animated);
+        activity.getScrollBehavior().setUpScroll(R.id.scroll);
+        activity.getScrollBehavior().setHideOnScroll(true);
+        activity.updateBottomAppBar(
+                Constants.FAB.POSITION.END,
+                viewModel.isActionEdit() ? R.menu.menu_shopping_list_item_edit : R.menu.menu_empty,
+                animated,
+                () -> {}
+        );
+        activity.updateFab(
+                R.drawable.ic_round_backup,
+                R.string.action_save,
+                Constants.FAB.TAG.SAVE,
+                animated,
+                () -> viewModel.saveItem()
+        );
+    }
+
+    public void clearInputFocus() {
+        activity.hideKeyboard();
+        binding.textInputName.clearFocus();
     }
 
     @NonNull
