@@ -93,6 +93,11 @@ public class MasterProductFragment extends BaseFragment {
                         args.getAction(),
                         viewModel.getFormData().getCategoriesInvalid()
                 ).setProduct(viewModel.getFilledProduct())));
+        binding.categoryDueDate.setOnClickListener(v -> navigate(MasterProductFragmentDirections
+                .actionMasterProductFragmentToMasterProductCatDueDateFragment(
+                        args.getAction(),
+                        viewModel.getFormData().getCategoriesInvalid()
+                ).setProduct(viewModel.getFilledProduct())));
 
         Product product = (Product) getFromThisDestinationNow(Constants.ARGUMENT.PRODUCT);
         if(product != null) {
