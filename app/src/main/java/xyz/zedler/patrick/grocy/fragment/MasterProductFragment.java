@@ -94,6 +94,9 @@ public class MasterProductFragment extends BaseFragment {
         binding.categoryAmount.setOnClickListener(v -> navigate(MasterProductFragmentDirections
                 .actionMasterProductFragmentToMasterProductCatAmountFragment(args.getAction())
                 .setProduct(viewModel.getFilledProduct())));
+        binding.categoryQuantityUnit.setOnClickListener(v -> navigate(MasterProductFragmentDirections
+                .actionMasterProductFragmentToMasterProductCatQuantityUnitFragment(args.getAction())
+                .setProduct(viewModel.getFilledProduct())));
         binding.categoryBarcodes.setOnClickListener(v -> activity.showMessage(R.string.msg_not_implemented_yet));
         binding.categoryQuConversions.setOnClickListener(v -> activity.showMessage(R.string.msg_not_implemented_yet));
         binding.categoryPicture.setOnClickListener(v -> activity.showMessage(R.string.msg_not_implemented_yet));
