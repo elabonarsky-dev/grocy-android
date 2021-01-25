@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 10,
-    "identityHash": "90e3cdfa340e2e29adeea9db35265c14",
+    "identityHash": "4f89a5049a38e2a56dedb728c7704071",
     "entities": [
       {
         "tableName": "shopping_list_table",
@@ -38,7 +38,7 @@
       },
       {
         "tableName": "shopping_list_item_table",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `note` TEXT, `amount` REAL NOT NULL, `shopping_list_id` INTEGER NOT NULL, `qu_id` TEXT, `done` INTEGER NOT NULL, `done_synced` INTEGER NOT NULL, `product_id` TEXT, `product_name` TEXT, `product_description` TEXT, `product_group_id` TEXT, `product_qu_id_purchase` INTEGER NOT NULL, `is_missing` INTEGER NOT NULL, `row_created_timestamp` TEXT, PRIMARY KEY(`id`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `note` TEXT, `amount` REAL NOT NULL, `shopping_list_id` INTEGER NOT NULL, `qu_id` TEXT, `done` INTEGER NOT NULL, `done_synced` INTEGER NOT NULL, `product_id` TEXT, `row_created_timestamp` TEXT, PRIMARY KEY(`id`))",
         "fields": [
           {
             "fieldPath": "id",
@@ -87,36 +87,6 @@
             "columnName": "product_id",
             "affinity": "TEXT",
             "notNull": false
-          },
-          {
-            "fieldPath": "productName",
-            "columnName": "product_name",
-            "affinity": "TEXT",
-            "notNull": false
-          },
-          {
-            "fieldPath": "productDescription",
-            "columnName": "product_description",
-            "affinity": "TEXT",
-            "notNull": false
-          },
-          {
-            "fieldPath": "productGroupId",
-            "columnName": "product_group_id",
-            "affinity": "TEXT",
-            "notNull": false
-          },
-          {
-            "fieldPath": "productQuIdPurchase",
-            "columnName": "product_qu_id_purchase",
-            "affinity": "INTEGER",
-            "notNull": true
-          },
-          {
-            "fieldPath": "isMissing",
-            "columnName": "is_missing",
-            "affinity": "INTEGER",
-            "notNull": true
           },
           {
             "fieldPath": "rowCreatedTimestamp",
@@ -684,7 +654,7 @@
     "views": [],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '90e3cdfa340e2e29adeea9db35265c14')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '4f89a5049a38e2a56dedb728c7704071')"
     ]
   }
 }
