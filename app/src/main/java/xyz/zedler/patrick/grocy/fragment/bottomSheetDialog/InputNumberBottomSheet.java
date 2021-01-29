@@ -67,6 +67,7 @@ public class InputNumberBottomSheet extends BaseBottomSheet {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
         activity = (MainActivity) requireActivity();
         binding.setBottomsheet(this);
         binding.setLifecycleOwner(getViewLifecycleOwner());
