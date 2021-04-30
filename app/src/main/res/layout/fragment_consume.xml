@@ -505,7 +505,7 @@
                 style="@style/Widget.Grocy.TextView.Paragraph"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/msg_help_specific_item_consume" />
+                android:text="@string/msg_help_specific_item" />
 
             </com.google.android.material.card.MaterialCardView>
 
