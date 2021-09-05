@@ -130,6 +130,11 @@ public class FilterChipLiveDataStockStatus extends FilterChipLiveData {
     ));
     setMenuItemDataList(menuItemDataList);
     setMenuItemGroups(new MenuItemGroup(0, true, true));
+    for (MenuItemData menuItemData : menuItemDataList) {
+      if (getItemIdChecked() != STATUS_ALL && getItemIdChecked() == menuItemData.getItemId()) {
+        setText(menuItemData.getText());
+      }
+    }
     emitValue();
   }
 
