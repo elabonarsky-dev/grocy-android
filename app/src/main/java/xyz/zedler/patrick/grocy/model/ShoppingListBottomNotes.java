@@ -36,11 +36,6 @@ public class ShoppingListBottomNotes extends GroupedListItem {
   }
 
   @Override
-  public int getType() {
-    return TYPE_BOTTOM_NOTES;
-  }
-
-  @Override
   public boolean equals(Object o) {
     if (this == o) {
       return true;
