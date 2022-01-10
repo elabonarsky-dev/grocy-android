@@ -21,7 +21,6 @@ package xyz.zedler.patrick.grocy.viewmodel;
 
 import android.app.Application;
 import android.content.SharedPreferences;
-import android.os.Bundle;
 import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -30,14 +29,10 @@ import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.preference.PreferenceManager;
 import com.android.volley.VolleyError;
-import org.json.JSONException;
-import org.json.JSONObject;
 import java.util.ArrayList;
 import xyz.zedler.patrick.grocy.R;
-import xyz.zedler.patrick.grocy.api.GrocyApi;
 import xyz.zedler.patrick.grocy.fragment.MasterProductFragmentArgs;
 import xyz.zedler.patrick.grocy.helper.DownloadHelper;
-import xyz.zedler.patrick.grocy.model.Event;
 import xyz.zedler.patrick.grocy.model.InfoFullscreen;
 import xyz.zedler.patrick.grocy.model.Product;
 import xyz.zedler.patrick.grocy.model.ProductBarcode;
@@ -54,7 +49,6 @@ public class MasterProductCatBarcodesViewModel extends BaseViewModel {
 
   private final SharedPreferences sharedPrefs;
   private final DownloadHelper dlHelper;
-  private final GrocyApi grocyApi;
   private final EventHandler eventHandler;
   private final MasterProductRepository repository;
   private final MasterProductFragmentArgs args;
@@ -72,12 +66,6 @@ public class MasterProductCatBarcodesViewModel extends BaseViewModel {
   private DownloadHelper.Queue currentQueueLoading;
   private final boolean debug;
 
-  private final MutableLiveData<Boolean> scannerVisibilityLive;
-  private final MutableLiveData<Boolean> barcodeInputVisibilityLive;
-  private final MutableLiveData<Boolean> amountInputVisibilityLive;
-  public MutableLiveData<String> barcodeLive;
-  public MutableLiveData<String> amountLive;
-
   public MasterProductCatBarcodesViewModel(
       @NonNull Application application,
       @NonNull MasterProductFragmentArgs startupArgs
@@ -89,7 +77,6 @@ public class MasterProductCatBarcodesViewModel extends BaseViewModel {
 
     isLoadingLive = new MutableLiveData<>(false);
     dlHelper = new DownloadHelper(getApplication(), TAG, isLoadingLive::setValue);
-    grocyApi = new GrocyApi(getApplication());
     eventHandler = new EventHandler();
     repository = new MasterProductRepository(application);
     args = startupArgs;
@@ -97,11 +84,6 @@ public class MasterProductCatBarcodesViewModel extends BaseViewModel {
     productBarcodesLive = new MutableLiveData<>();
     infoFullscreenLive = new MutableLiveData<>();
     offlineLive = new MutableLiveData<>(false);
-    scannerVisibilityLive = new MutableLiveData<>(false);
-    barcodeInputVisibilityLive = new MutableLiveData<>(false);
-    amountInputVisibilityLive = new MutableLiveData<>(false);
-    barcodeLive = new MutableLiveData<>(null);
-    amountLive = new MutableLiveData<>(String.valueOf(1));
   }
 
   public Product getFilledProduct() {
@@ -120,47 +102,6 @@ public class MasterProductCatBarcodesViewModel extends BaseViewModel {
             downloadData();
           }
         });
-  }
-
-  public MutableLiveData<Boolean> getScannerVisibilityLive() {
-    return scannerVisibilityLive;
-  }
-  public MutableLiveData<Boolean> getBarcodeInputVisibilityLive() {
-    return barcodeInputVisibilityLive;
-  }
-  public MutableLiveData<Boolean> getAmountInputVisibilityLive() {
-    return amountInputVisibilityLive;
-  }
-
-  public void uploadBarcode(ProductBarcode barcode) {
-    JSONObject jsonObject = barcode.getJsonFromProductBarcode(debug, TAG);
-    dlHelper.post(
-        grocyApi.getObjects(GrocyApi.ENTITY.PRODUCT_BARCODES),
-        jsonObject,
-        response -> {
-          int objectId = -1;
-          try {
-            objectId = response.getInt("created_object_id");
-            Log.i(TAG, "uploadBarcode: " + objectId);
-          } catch (JSONException e) {
-            if (debug) {
-              Log.e(TAG, "uploadBarcode: " + e);
-            }
-          }
-          if (objectId != -1) {
-            Bundle bundle = new Bundle();
-            bundle.putInt(Constants.ARGUMENT.PRODUCT_ID, objectId);
-            sendEvent(Event.SET_PRODUCT_ID, bundle);
-          }
-          sendEvent(Event.NAVIGATE_UP);
-        },
-        error -> {
-          showErrorMessage();
-          if (debug) {
-            Log.e(TAG, "uploadBarcode: " + error);
-          }
-        }
-    );
   }
 
 
