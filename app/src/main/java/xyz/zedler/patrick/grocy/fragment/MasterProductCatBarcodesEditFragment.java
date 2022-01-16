@@ -138,7 +138,7 @@ public class MasterProductCatBarcodesEditFragment extends BaseFragment implement
   }
 
   private void updateUI() {
-    activity.getScrollBehavior().setUpScroll(R.id.scroll_shopping_list_item_edit);
+    activity.getScrollBehavior().setUpScroll(R.id.scroll);
     activity.getScrollBehavior().setHideOnScroll(true);
     activity.updateBottomAppBar(
         Constants.FAB.POSITION.END,
