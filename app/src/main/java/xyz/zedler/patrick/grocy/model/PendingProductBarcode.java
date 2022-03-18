@@ -33,18 +33,25 @@ public class PendingProductBarcode {
     @ColumnInfo(name = "id")
     private long id;
 
-    @ColumnInfo(name = "created_timestamp", defaultValue = "CURRENT_TIMESTAMP")
-    private String createdTimestamp;
-
     @ColumnInfo(name = "pending_product_id")
     private long pendingProductId;
 
     @ColumnInfo(name = "barcode")
     private String barcode;
 
-    public PendingProductBarcode(long pendingProductId, String barcode) {
-        this.pendingProductId = pendingProductId;
-        this.barcode = barcode;
+    @ColumnInfo(name = "qu_id")
+    private String quId;
+
+    @ColumnInfo(name = "amount")
+    private String amount;
+
+    @ColumnInfo(name = "shopping_location_id")
+    private String storeId;
+
+    @ColumnInfo(name = "last_price")
+    private String lastPrice;
+
+    public PendingProductBarcode() {
     }
 
     public long getId() {
@@ -53,14 +60,6 @@ public class PendingProductBarcode {
 
     public void setId(long id) {
         this.id = id;
-    }
-
-    public String getCreatedTimestamp() {
-        return createdTimestamp;
-    }
-
-    public void setCreatedTimestamp(String createdTimestamp) {
-        this.createdTimestamp = createdTimestamp;
     }
 
     public long getPendingProductId() {
@@ -77,6 +76,38 @@ public class PendingProductBarcode {
 
     public void setBarcode(String barcode) {
         this.barcode = barcode;
+    }
+
+    public String getQuId() {
+        return quId;
+    }
+
+    public void setQuId(String quId) {
+        this.quId = quId;
+    }
+
+    public String getAmount() {
+        return amount;
+    }
+
+    public void setAmount(String amount) {
+        this.amount = amount;
+    }
+
+    public String getStoreId() {
+        return storeId;
+    }
+
+    public void setStoreId(String storeId) {
+        this.storeId = storeId;
+    }
+
+    public String getLastPrice() {
+        return lastPrice;
+    }
+
+    public void setLastPrice(String lastPrice) {
+        this.lastPrice = lastPrice;
     }
 
     public static Long getPendingProductId(
