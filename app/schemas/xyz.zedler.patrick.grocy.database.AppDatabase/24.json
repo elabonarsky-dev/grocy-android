@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 24,
-    "identityHash": "2c96be5d3b44d8a9b92f63c44c393e49",
+    "identityHash": "b87c6035f40f8063ec77bf5c7913f69b",
     "entities": [
       {
         "tableName": "shopping_list_table",
@@ -908,7 +908,7 @@
       },
       {
         "tableName": "pending_product_table",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `product_name` TEXT NOT NULL, `amount` REAL NOT NULL, `name_is_from_off` INTEGER NOT NULL)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `product_name` TEXT NOT NULL, `amount` REAL NOT NULL, `name_is_from_off` INTEGER NOT NULL, `description` TEXT, `product_group_id` TEXT, `active` TEXT, `location_id` TEXT, `shopping_location_id` TEXT, `qu_id_purchase` TEXT, `qu_id_stock` TEXT, `qu_factor_purchase_to_stock` TEXT, `min_stock_amount` TEXT, `default_best_before_days` TEXT, `default_best_before_days_after_open` TEXT, `default_best_before_days_after_freezing` TEXT, `default_best_before_days_after_thawing` TEXT, `picture_file_name` TEXT, `enable_tare_weight_handling` TEXT, `tare_weight` TEXT, `not_check_stock_fulfillment_for_recipes` TEXT, `parent_product_id` TEXT, `calories` TEXT, `cumulate_min_stock_amount_of_sub_products` TEXT, `treat_opened_as_out_of_stock` TEXT, `due_type` TEXT, `quick_consume_amount` TEXT, `hide_on_stock_overview` TEXT)",
         "fields": [
           {
             "fieldPath": "id",
@@ -917,7 +917,7 @@
             "notNull": true
           },
           {
-            "fieldPath": "productName",
+            "fieldPath": "name",
             "columnName": "product_name",
             "affinity": "TEXT",
             "notNull": true
@@ -933,6 +933,150 @@
             "columnName": "name_is_from_off",
             "affinity": "INTEGER",
             "notNull": true
+          },
+          {
+            "fieldPath": "description",
+            "columnName": "description",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "productGroupId",
+            "columnName": "product_group_id",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "active",
+            "columnName": "active",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "locationId",
+            "columnName": "location_id",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "storeId",
+            "columnName": "shopping_location_id",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "quIdPurchase",
+            "columnName": "qu_id_purchase",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "quIdStock",
+            "columnName": "qu_id_stock",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "quFactorPurchaseToStock",
+            "columnName": "qu_factor_purchase_to_stock",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "minStockAmount",
+            "columnName": "min_stock_amount",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "defaultDueDays",
+            "columnName": "default_best_before_days",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "defaultDueDaysAfterOpen",
+            "columnName": "default_best_before_days_after_open",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "defaultDueDaysAfterFreezing",
+            "columnName": "default_best_before_days_after_freezing",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "defaultDueDaysAfterThawing",
+            "columnName": "default_best_before_days_after_thawing",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "pictureFileName",
+            "columnName": "picture_file_name",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "enableTareWeightHandling",
+            "columnName": "enable_tare_weight_handling",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "tareWeight",
+            "columnName": "tare_weight",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "notCheckStockFulfillmentForRecipes",
+            "columnName": "not_check_stock_fulfillment_for_recipes",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "parentProductId",
+            "columnName": "parent_product_id",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "calories",
+            "columnName": "calories",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "accumulateSubProductsMinStockAmount",
+            "columnName": "cumulate_min_stock_amount_of_sub_products",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "treatOpenedAsOutOfStock",
+            "columnName": "treat_opened_as_out_of_stock",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "dueDateType",
+            "columnName": "due_type",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "quickConsumeAmount",
+            "columnName": "quick_consume_amount",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "hideOnStockOverview",
+            "columnName": "hide_on_stock_overview",
+            "affinity": "TEXT",
+            "notNull": false
           }
         ],
         "primaryKey": {
@@ -987,7 +1131,7 @@
     "views": [],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '2c96be5d3b44d8a9b92f63c44c393e49')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'b87c6035f40f8063ec77bf5c7913f69b')"
     ]
   }
 }
