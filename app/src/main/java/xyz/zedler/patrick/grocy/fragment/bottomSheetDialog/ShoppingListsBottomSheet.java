@@ -34,8 +34,8 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
+import android.widget.Toast;
 import androidx.annotation.NonNull;
-import androidx.annotation.StringRes;
 import androidx.interpolator.view.animation.FastOutSlowInInterpolator;
 import androidx.lifecycle.MutableLiveData;
 import androidx.preference.PreferenceManager;
@@ -44,7 +44,6 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.transition.TransitionManager;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
-import com.google.android.material.snackbar.Snackbar;
 import xyz.zedler.patrick.grocy.R;
 import xyz.zedler.patrick.grocy.activity.MainActivity;
 import xyz.zedler.patrick.grocy.adapter.ShoppingListAdapter;
@@ -218,7 +217,7 @@ public class ShoppingListsBottomSheet extends BaseBottomSheet
       confirmProgressAnimator = null;
     }
     confirmProgressAnimator = ValueAnimator.ofInt(startValue, progressConfirm.getMax());
-    confirmProgressAnimator.setDuration(DELETE_CONFIRMATION_DURATION
+    confirmProgressAnimator.setDuration((long) DELETE_CONFIRMATION_DURATION
         * (progressConfirm.getMax() - startValue) / progressConfirm.getMax());
     confirmProgressAnimator.addUpdateListener(
         animation -> progressConfirm.setProgress((Integer) animation.getAnimatedValue())
@@ -236,7 +235,7 @@ public class ShoppingListsBottomSheet extends BaseBottomSheet
           return;
         }
         confirmProgressAnimator = ValueAnimator.ofInt(currentProgress, 0);
-        confirmProgressAnimator.setDuration((DELETE_CONFIRMATION_DURATION / 2)
+        confirmProgressAnimator.setDuration((long) (DELETE_CONFIRMATION_DURATION / 2)
             * currentProgress / progressConfirm.getMax());
         confirmProgressAnimator.setInterpolator(new FastOutSlowInInterpolator());
         confirmProgressAnimator.addUpdateListener(
@@ -261,13 +260,8 @@ public class ShoppingListsBottomSheet extends BaseBottomSheet
     }
 
     if (progressConfirm.getProgress() != 100) {
-      showMessage(R.string.msg_press_hold_confirm);
+      Toast.makeText(requireContext(), R.string.msg_press_hold_confirm, Toast.LENGTH_LONG).show();
     }
-  }
-
-  private void showMessage(@StringRes int message) {
-    assert getView() != null;
-    Snackbar.make(getView(), message, Snackbar.LENGTH_SHORT).show();
   }
 
   @Override
