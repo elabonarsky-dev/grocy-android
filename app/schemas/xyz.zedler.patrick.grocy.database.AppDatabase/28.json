@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 28,
-    "identityHash": "5ab54fbb5e333ff5ef1ca1335a480984",
+    "identityHash": "41beb1c0960400ee77ec1d56f7b3eb61",
     "entities": [
       {
         "tableName": "shopping_list_table",
@@ -738,7 +738,7 @@
       },
       {
         "tableName": "task_table",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `name` TEXT, `description` TEXT, `due_date` TEXT, `done` INTEGER, `done_timestamp` TEXT, `category_id` TEXT, PRIMARY KEY(`id`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `name` TEXT, `description` TEXT, `due_date` TEXT, `done` INTEGER, `done_timestamp` TEXT, `category_id` TEXT, `assigned_to_user_id` TEXT, PRIMARY KEY(`id`))",
         "fields": [
           {
             "fieldPath": "id",
@@ -779,6 +779,12 @@
           {
             "fieldPath": "categoryId",
             "columnName": "category_id",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "assignedToUserId",
+            "columnName": "assigned_to_user_id",
             "affinity": "TEXT",
             "notNull": false
           }
@@ -1222,7 +1228,7 @@
     "views": [],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '5ab54fbb5e333ff5ef1ca1335a480984')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '41beb1c0960400ee77ec1d56f7b3eb61')"
     ]
   }
 }
