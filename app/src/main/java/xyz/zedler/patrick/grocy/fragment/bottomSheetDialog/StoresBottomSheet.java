@@ -24,16 +24,16 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.TextView;
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.DefaultItemAnimator;
 import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import java.util.ArrayList;
 import xyz.zedler.patrick.grocy.R;
 import xyz.zedler.patrick.grocy.activity.MainActivity;
 import xyz.zedler.patrick.grocy.adapter.StoreAdapter;
+import xyz.zedler.patrick.grocy.databinding.FragmentBottomsheetListSelectionBinding;
 import xyz.zedler.patrick.grocy.fragment.BaseFragment;
 import xyz.zedler.patrick.grocy.model.Store;
 import xyz.zedler.patrick.grocy.util.Constants;
@@ -46,6 +46,7 @@ public class StoresBottomSheet extends BaseBottomSheet
   private final static String TAG = StoresBottomSheet.class.getSimpleName();
 
   private MainActivity activity;
+  private FragmentBottomsheetListSelectionBinding binding;
   private ArrayList<Store> stores;
 
   @NonNull
@@ -60,9 +61,15 @@ public class StoresBottomSheet extends BaseBottomSheet
       ViewGroup container,
       Bundle savedInstanceState
   ) {
-    View view = inflater.inflate(
-        R.layout.fragment_bottomsheet_list_selection, container, false
-    );
+    binding = FragmentBottomsheetListSelectionBinding
+        .inflate(inflater, container, false);
+    return binding.getRoot();
+  }
+
+  @Override
+  public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+    setSkipCollapsedInPortrait();
+    super.onViewCreated(view, savedInstanceState);
 
     activity = (MainActivity) requireActivity();
     Bundle bundle = requireArguments();
@@ -77,16 +84,12 @@ public class StoresBottomSheet extends BaseBottomSheet
     }
     int selected = bundle.getInt(Constants.ARGUMENT.SELECTED_ID, -1);
 
-    TextView textViewTitle = view.findViewById(R.id.text_list_selection_title);
-    textViewTitle.setText(activity.getString(R.string.property_stores));
-
-    RecyclerView recyclerView = view.findViewById(R.id.recycler_list_selection);
-    recyclerView.setLayoutManager(
+    binding.textListSelectionTitle.setText(activity.getString(R.string.property_stores));
+    binding.recyclerListSelection.setLayoutManager(
         new LinearLayoutManager(activity, LinearLayoutManager.VERTICAL, false)
     );
-    recyclerView.setItemAnimator(new DefaultItemAnimator());
-    recyclerView.setAdapter(new StoreAdapter(stores, selected, this));
-    return view;
+    binding.recyclerListSelection.setItemAnimator(new DefaultItemAnimator());
+    binding.recyclerListSelection.setAdapter(new StoreAdapter(stores, selected, this));;
   }
 
   @Override
