@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 31,
-    "identityHash": "fca2d1729aeee80db0bdd275e6a29259",
+    "identityHash": "0230c8afc63e74ec2b7c1f64f69c563d",
     "entities": [
       {
         "tableName": "shopping_list_table",
@@ -1282,7 +1282,7 @@
       },
       {
         "tableName": "chore_table",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `name` TEXT, `description` TEXT, `period_type` TEXT, `period_days` TEXT, `period_config` TEXT, `track_date_only` TEXT, `rollover` TEXT, `assignment_type` TEXT, `assignment_config` TEXT, `next_execution_assigned_to_user_id` TEXT, `consume_product_on_execution` TEXT, `product_id` TEXT, `product_amount` TEXT, `period_interval` TEXT, `active` TEXT, `start_date` TEXT, PRIMARY KEY(`id`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `name` TEXT, `description` TEXT, `period_type` TEXT, `period_days` TEXT, `period_config` TEXT, `track_date_only` TEXT, `rollover` TEXT, `assignment_type` TEXT, `assignment_config` TEXT, `next_execution_assigned_to_user_id` TEXT, `consume_product_on_execution` TEXT, `product_id` TEXT, `product_amount` TEXT, `period_interval` TEXT, `active` TEXT, `start_date` TEXT, `rescheduled_date` TEXT, `rescheduled_next_execution_assigned_to_user_id` TEXT, PRIMARY KEY(`id`))",
         "fields": [
           {
             "fieldPath": "id",
@@ -1385,6 +1385,18 @@
             "columnName": "start_date",
             "affinity": "TEXT",
             "notNull": false
+          },
+          {
+            "fieldPath": "rescheduledDate",
+            "columnName": "rescheduled_date",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "rescheduledNextExecutionAssignedToUserId",
+            "columnName": "rescheduled_next_execution_assigned_to_user_id",
+            "affinity": "TEXT",
+            "notNull": false
           }
         ],
         "primaryKey": {
@@ -1456,7 +1468,7 @@
     "views": [],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'fca2d1729aeee80db0bdd275e6a29259')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '0230c8afc63e74ec2b7c1f64f69c563d')"
     ]
   }
 }
