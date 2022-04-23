@@ -96,6 +96,10 @@ public class RecipeEditFragment extends BaseFragment implements EmbeddedFragment
     binding.setFragment(this);
     binding.setLifecycleOwner(getViewLifecycleOwner());
 
+    binding.ingredients.setOnClickListener(v -> navigate(RecipeEditFragmentDirections
+            .actionRecipeEditFragmentToRecipeEditIngredientListFragment(viewModel.getAction())
+            .setRecipe(viewModel.getRecipe())));
+
     viewModel.getEventHandler().observeEvent(getViewLifecycleOwner(), event -> {
       if (event.getType() == Event.SNACKBAR_MESSAGE) {
         SnackbarMessage message = (SnackbarMessage) event;

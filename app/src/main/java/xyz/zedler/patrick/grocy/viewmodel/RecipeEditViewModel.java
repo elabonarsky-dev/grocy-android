@@ -89,8 +89,8 @@ public class RecipeEditViewModel extends BaseViewModel {
     debug = PrefsUtil.isDebuggingEnabled(sharedPrefs);
 
     isLoadingLive = new MutableLiveData<>(false);
-    dlHelper = new DownloadHelper(getApplication(), TAG, isLoadingLive::setValue);
-    grocyApi = new GrocyApi(getApplication());
+    dlHelper = new DownloadHelper(application, TAG, isLoadingLive::setValue);
+    grocyApi = new GrocyApi(application);
     repository = new RecipeEditRepository(application);
     formData = new FormDataRecipeEdit(application, sharedPrefs, startupArgs);
     args = startupArgs;
@@ -393,6 +393,14 @@ public class RecipeEditViewModel extends BaseViewModel {
   protected void onCleared() {
     dlHelper.destroy();
     super.onCleared();
+  }
+
+  public String getAction() {
+    return args.getAction();
+  }
+
+  public Recipe getRecipe() {
+    return args.getRecipe();
   }
 
   public static class RecipeEditViewModelFactory implements ViewModelProvider.Factory {
