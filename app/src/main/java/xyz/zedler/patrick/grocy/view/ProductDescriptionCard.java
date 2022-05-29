@@ -67,7 +67,11 @@ public class ProductDescriptionCard extends LinearLayout {
           ResourcesCompat.getColor(getResources(), R.color.on_background_tertiary, null));
       String finalDescription = description;
       card.setOnClickListener(
-          v -> AlertDialogUtil.showProductDescriptionDialog(getContext(), finalDescription)
+          v -> AlertDialogUtil.showWebViewDialog(
+              getContext(),
+              getContext().getString(R.string.property_description),
+              finalDescription
+          )
       );
 
     } else {
