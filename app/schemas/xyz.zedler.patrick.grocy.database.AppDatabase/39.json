@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 39,
-    "identityHash": "de1a53562165f99464a1cb6425ed41ca",
+    "identityHash": "491dfedabddf8751097fab1fa92b7f76",
     "entities": [
       {
         "tableName": "shopping_list_table",
@@ -732,7 +732,7 @@
       },
       {
         "tableName": "stock_current_location_table",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `product_id` INTEGER NOT NULL, `amount` TEXT, `location_id` INTEGER NOT NULL, `location_name` TEXT, `location_is_freezer` TEXT, PRIMARY KEY(`product_id`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `product_id` INTEGER NOT NULL, `amount` TEXT, `location_id` INTEGER NOT NULL, `location_name` TEXT, `location_is_freezer` TEXT)",
         "fields": [
           {
             "fieldPath": "id",
@@ -773,9 +773,9 @@
         ],
         "primaryKey": {
           "columnNames": [
-            "product_id"
+            "id"
           ],
-          "autoGenerate": false
+          "autoGenerate": true
         },
         "indices": [],
         "foreignKeys": []
@@ -1882,7 +1882,7 @@
     "views": [],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'de1a53562165f99464a1cb6425ed41ca')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '491dfedabddf8751097fab1fa92b7f76')"
     ]
   }
 }
