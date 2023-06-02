@@ -25,4 +25,10 @@
     <attr name="dense" format="boolean" />
   </declare-styleable>
 
+  <declare-styleable name="RoundedCornerImageView">
+    <attr name="radius" format="dimension" />
+    <attr name="onlyBottomCornersRound" format="boolean" />
+    <attr name="showBottomShadow" format="boolean" />
+  </declare-styleable>
+
 </resources>
