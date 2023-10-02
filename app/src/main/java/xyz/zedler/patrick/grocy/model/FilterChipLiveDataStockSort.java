@@ -32,11 +32,13 @@ public class FilterChipLiveDataStockSort extends FilterChipLiveData {
 
   public final static int ID_SORT_NAME = 0;
   public final static int ID_SORT_DUE_DATE = 1;
-  public final static int ID_ASCENDING = 2;
-  public final static int ID_START_USERFIELDS = 3; // after the other IDs
+  public final static int ID_SORT_CREATED_TIMESTAMP = 2;
+  public final static int ID_ASCENDING = 3;
+  public final static int ID_START_USERFIELDS = 4; // after the other IDs
 
   public final static String SORT_NAME = "sort_name";
   public final static String SORT_DUE_DATE = "sort_due_date";
+  public final static String SORT_CREATED_TIMESTAMP = "sort_created_timestamp";
 
   private final Application application;
   private final SharedPreferences sharedPrefs;
@@ -77,6 +79,9 @@ public class FilterChipLiveDataStockSort extends FilterChipLiveData {
     switch (sortMode) {
       case SORT_DUE_DATE:
         sortBy = application.getString(R.string.property_due_date_next);
+        break;
+      case SORT_CREATED_TIMESTAMP:
+        sortBy = application.getString(R.string.property_created_timestamp);
         break;
       case SORT_NAME:
       default:
@@ -128,6 +133,10 @@ public class FilterChipLiveDataStockSort extends FilterChipLiveData {
       sortMode = SORT_DUE_DATE;
       setFilterText();
       sharedPrefs.edit().putString(Constants.PREF.STOCK_SORT_MODE, sortMode).apply();
+    } else if (id == ID_SORT_CREATED_TIMESTAMP) {
+      sortMode = SORT_CREATED_TIMESTAMP;
+      setFilterText();
+      sharedPrefs.edit().putString(Constants.PREF.STOCK_SORT_MODE, sortMode).apply();
     } else if (id == ID_ASCENDING) {
       sortAscending = !sortAscending;
       sharedPrefs.edit().putBoolean(Constants.PREF.STOCK_SORT_ASCENDING, sortAscending).apply();
@@ -154,6 +163,12 @@ public class FilterChipLiveDataStockSort extends FilterChipLiveData {
           sortMode.equals(SORT_DUE_DATE)
       ));
     }
+    menuItemDataList.add(new MenuItemData(
+        ID_SORT_CREATED_TIMESTAMP,
+        0,
+        application.getString(R.string.property_created_timestamp),
+        sortMode.equals(SORT_CREATED_TIMESTAMP)
+    ));
     if (userfields != null) {
       for (Userfield userfield : userfields) {
         if (userfield == null) continue;

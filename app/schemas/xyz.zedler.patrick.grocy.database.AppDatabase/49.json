@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 49,
-    "identityHash": "3d2742b3937d450d8ae03c8a8c123a37",
+    "identityHash": "6e61f19cbd2f566076cd80e26611a614",
     "entities": [
       {
         "tableName": "shopping_list_table",
@@ -106,7 +106,7 @@
       },
       {
         "tableName": "product_table",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `name` TEXT, `description` TEXT, `product_group_id` TEXT, `active` TEXT, `location_id` TEXT, `shopping_location_id` TEXT, `qu_id_purchase` TEXT, `qu_id_stock` TEXT, `qu_factor_purchase_to_stock` TEXT, `qu_id_consume` TEXT, `qu_id_price` TEXT, `min_stock_amount` TEXT, `default_best_before_days` TEXT, `default_best_before_days_after_open` TEXT, `default_best_before_days_after_freezing` TEXT, `default_best_before_days_after_thawing` TEXT, `picture_file_name` TEXT, `enable_tare_weight_handling` TEXT, `tare_weight` TEXT, `not_check_stock_fulfillment_for_recipes` TEXT, `parent_product_id` TEXT, `calories` TEXT, `cumulate_min_stock_amount_of_sub_products` TEXT, `due_type` TEXT, `quick_consume_amount` TEXT, `quick_open_amount` TEXT, `hide_on_stock_overview` TEXT, `default_stock_label_type` TEXT, `auto_reprint_stock_label` TEXT, `should_not_be_frozen` TEXT, `treat_opened_as_out_of_stock` TEXT, `no_own_stock` TEXT, `default_consume_location_id` TEXT, `move_on_open` TEXT, `userfields` TEXT, PRIMARY KEY(`id`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `name` TEXT, `description` TEXT, `product_group_id` TEXT, `active` TEXT, `location_id` TEXT, `shopping_location_id` TEXT, `qu_id_purchase` TEXT, `qu_id_stock` TEXT, `qu_factor_purchase_to_stock` TEXT, `qu_id_consume` TEXT, `qu_id_price` TEXT, `min_stock_amount` TEXT, `default_best_before_days` TEXT, `default_best_before_days_after_open` TEXT, `default_best_before_days_after_freezing` TEXT, `default_best_before_days_after_thawing` TEXT, `picture_file_name` TEXT, `enable_tare_weight_handling` TEXT, `tare_weight` TEXT, `not_check_stock_fulfillment_for_recipes` TEXT, `parent_product_id` TEXT, `calories` TEXT, `cumulate_min_stock_amount_of_sub_products` TEXT, `due_type` TEXT, `quick_consume_amount` TEXT, `quick_open_amount` TEXT, `hide_on_stock_overview` TEXT, `default_stock_label_type` TEXT, `auto_reprint_stock_label` TEXT, `should_not_be_frozen` TEXT, `treat_opened_as_out_of_stock` TEXT, `no_own_stock` TEXT, `default_consume_location_id` TEXT, `move_on_open` TEXT, `userfields` TEXT, `row_created_timestamp` TEXT, PRIMARY KEY(`id`))",
         "fields": [
           {
             "fieldPath": "id",
@@ -321,6 +321,12 @@
           {
             "fieldPath": "userfields",
             "columnName": "userfields",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "rowCreatedTimestamp",
+            "columnName": "row_created_timestamp",
             "affinity": "TEXT",
             "notNull": false
           }
@@ -1056,7 +1062,7 @@
       },
       {
         "tableName": "pending_product_table",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `name_is_from_off` INTEGER NOT NULL, `description` TEXT, `product_group_id` TEXT, `active` TEXT, `location_id` TEXT, `shopping_location_id` TEXT, `qu_id_purchase` TEXT, `qu_id_stock` TEXT, `qu_factor_purchase_to_stock` TEXT, `qu_id_consume` TEXT, `qu_id_price` TEXT, `min_stock_amount` TEXT, `default_best_before_days` TEXT, `default_best_before_days_after_open` TEXT, `default_best_before_days_after_freezing` TEXT, `default_best_before_days_after_thawing` TEXT, `picture_file_name` TEXT, `enable_tare_weight_handling` TEXT, `tare_weight` TEXT, `not_check_stock_fulfillment_for_recipes` TEXT, `parent_product_id` TEXT, `calories` TEXT, `cumulate_min_stock_amount_of_sub_products` TEXT, `due_type` TEXT, `quick_consume_amount` TEXT, `quick_open_amount` TEXT, `hide_on_stock_overview` TEXT, `default_stock_label_type` TEXT, `auto_reprint_stock_label` TEXT, `should_not_be_frozen` TEXT, `treat_opened_as_out_of_stock` TEXT, `no_own_stock` TEXT, `default_consume_location_id` TEXT, `move_on_open` TEXT, `userfields` TEXT)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `name_is_from_off` INTEGER NOT NULL, `description` TEXT, `product_group_id` TEXT, `active` TEXT, `location_id` TEXT, `shopping_location_id` TEXT, `qu_id_purchase` TEXT, `qu_id_stock` TEXT, `qu_factor_purchase_to_stock` TEXT, `qu_id_consume` TEXT, `qu_id_price` TEXT, `min_stock_amount` TEXT, `default_best_before_days` TEXT, `default_best_before_days_after_open` TEXT, `default_best_before_days_after_freezing` TEXT, `default_best_before_days_after_thawing` TEXT, `picture_file_name` TEXT, `enable_tare_weight_handling` TEXT, `tare_weight` TEXT, `not_check_stock_fulfillment_for_recipes` TEXT, `parent_product_id` TEXT, `calories` TEXT, `cumulate_min_stock_amount_of_sub_products` TEXT, `due_type` TEXT, `quick_consume_amount` TEXT, `quick_open_amount` TEXT, `hide_on_stock_overview` TEXT, `default_stock_label_type` TEXT, `auto_reprint_stock_label` TEXT, `should_not_be_frozen` TEXT, `treat_opened_as_out_of_stock` TEXT, `no_own_stock` TEXT, `default_consume_location_id` TEXT, `move_on_open` TEXT, `userfields` TEXT, `row_created_timestamp` TEXT)",
         "fields": [
           {
             "fieldPath": "id",
@@ -1277,6 +1283,12 @@
           {
             "fieldPath": "userfields",
             "columnName": "userfields",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "rowCreatedTimestamp",
+            "columnName": "row_created_timestamp",
             "affinity": "TEXT",
             "notNull": false
           }
@@ -2303,7 +2315,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '3d2742b3937d450d8ae03c8a8c123a37')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '6e61f19cbd2f566076cd80e26611a614')"
     ]
   }
 }
